@@ -29,6 +29,10 @@ jobs:
           openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -md sha256 -in gallery.bundle -out site.zip -pass env:GALLERY_KEY
           sha256sum -c gallery.sha256
           unzip -q site.zip -d site
+          cat motion.enc.* > motion.bundle
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -md sha256 -in motion.bundle -out motion.zip -pass env:GALLERY_KEY
+          sha256sum -c motion.sha256
+          unzip -oq motion.zip -d site
           touch site/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:
