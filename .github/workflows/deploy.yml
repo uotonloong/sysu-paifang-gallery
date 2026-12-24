@@ -1,0 +1,35 @@
+name: Publish rendered gallery
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: gallery-pages
+  cancel-in-progress: true
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - name: Decrypt public render-only artifact
+        env:
+          GALLERY_KEY: ${{ secrets.GALLERY_BUILD_KEY }}
+        run: |
+          set -euo pipefail
+          mkdir site
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -md sha256 -in gallery.enc -out site/index.html -pass env:GALLERY_KEY
+          sha256sum -c gallery.sha256
+          touch site/.nojekyll
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v4
