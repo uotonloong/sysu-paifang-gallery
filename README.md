@@ -9,3 +9,5 @@ This deployment-only project contains an encrypted, rendered preview artifact an
 2026-12-25: updated rendered gallery for the 20 cm height, copyright-engraved model. No editable model data is published.
 
 2026-12-25: updated rendered gallery for the symmetrical pillar and restored beam-end refinement. No editable model data is published.
+
+2026-12-25: corrected eight isolated square beam ends and four ringless bronze lion masks and staggered vertical masonry joints. No editable model data is published.
