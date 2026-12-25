@@ -13,3 +13,5 @@ This deployment-only project contains an encrypted, rendered preview artifact an
 2026-12-25: corrected eight isolated square beam ends and four ringless bronze lion masks and staggered vertical masonry joints. No editable model data is published.
 
 2026-12-25: refined ringless marble lion, twisted lotus and scroll details from close photographs. No editable model data is published.
+
+2026-12-25: full spherical rendered-only preview, 360-degree horizontal and top-to-bottom vertical viewing. 2,640 current WebP views (2560x1600 and 3840x2400), no low-resolution motion fallback. Original GLB remains private.
